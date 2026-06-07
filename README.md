@@ -125,6 +125,9 @@ Enroll in active programs, search available mentors, complete profiles, define l
     ```
     The frontend will run on `http://localhost:5173`.
 
+> [!TIP]
+> **Offline Mock Mode**: A development mock interceptor is integrated. To run the frontend offline without a running backend, make sure `MOCK_MODE = true` is set in `frontend/src/lib/mockApi.ts`. You can sign in using `hr@essar.com` (HR role), `mentor@essar.com` (Mentor role), or `mentee@essar.com` (Mentee role) with any 6-digit OTP code to navigate the respective dashboards. Set it to `false` when connecting to the live Django REST API.
+
 ---
 
 ## 📦 Production Deployment

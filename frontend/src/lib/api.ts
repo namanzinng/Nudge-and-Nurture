@@ -2,6 +2,8 @@
  * API Client for LMS Backend
  */
 
+import { handleMockRequest, MOCK_MODE } from './mockApi';
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 export interface LoginRequest {
@@ -250,6 +252,10 @@ class ApiClient {
     endpoint: string,
     options: RequestInit = {}
   ): Promise<T> {
+    if (MOCK_MODE) {
+      return handleMockRequest<T>(endpoint, options, this.token);
+    }
+
     const url = `${this.baseURL}${endpoint}`;
 
     // Create a unique key for request deduplication (only for GET requests)
