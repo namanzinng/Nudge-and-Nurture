@@ -1,0 +1,37 @@
+Backend production deployment ready
+1. Settings updated for production
+Production mode detection via DJANGO_PRODUCTION environment variable
+Secret key from environment variable
+Allowed hosts from environment variable
+CORS restricted to specific origins in production
+CSRF trusted origins configurable
+2. IIS deployment files created
+web.config - IIS configuration (update with your Python path)
+handler.fcgi - WSGI handler for Django
+3. Deployment automation
+deploy-production.ps1 - Automated deployment script
+PRODUCTION_DEPLOYMENT_CHECKLIST.md - Step-by-step guide
+PRODUCTION_DEPLOYMENT_SUMMARY.md - Quick reference
+Quick deployment steps
+Step 1: Run deployment script
+cd D:\Development\LMS\lms-backend.\deploy-production.ps1
+Step 2: Update web.config
+Run wfastcgi-enable and note the handler path
+Update web.config with:
+Python handler path (from wfastcgi-enable)
+Application path (your actual deployment path)
+Step 3: Configure IIS
+Create Application Pool: LMSBackendPool
+Create Website: LMSBackend (Port 8101)
+Set environment variables in Application Pool
+Set file permissions
+Step 4: Test
+curl http://localhost:8101/api/
+Required environment variables
+Set these in IIS Application Pool → Environment Variables:
+DJANGO_PRODUCTION = TrueDJANGO_SECRET_KEY = <generate-strong-key>DJANGO_ALLOWED_HOSTS = 172.24.102.94DJANGO_CORS_ALLOWED_ORIGINS = http://172.24.102.94:8100DJANGO_CSRF_TRUSTED_ORIGINS = http://172.24.102.94:8100,http://172.24.102.94:8101ORACLE_ENVIRONMENT = PRODEMAIL_USE_CONSOLE = False
+Documentation
+PRODUCTION_DEPLOYMENT_CHECKLIST.md - Complete deployment guide
+PRODUCTION_DEPLOYMENT_SUMMARY.md - Quick reference
+DEPLOYMENT_README.md - General deployment documentation
+The backend is configured for production. Follow the checklist or run the deployment script to deploy.

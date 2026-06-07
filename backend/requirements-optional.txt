@@ -1,0 +1,4 @@
+# Optional: for loading .env in Django (n2n_app/settings.py).
+# Install with: pip install -r requirements-optional.txt
+# Not required in production if you set env vars at the host (IIS, systemd, Docker, etc.).
+python-dotenv==1.0.1
